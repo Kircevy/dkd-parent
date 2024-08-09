@@ -55,7 +55,7 @@ public class ChannelController extends BaseController
     public void export(HttpServletResponse response, Channel channel)
     {
         List<Channel> list = channelService.selectChannelList(channel);
-        ExcelUtil<Channel> util = new ExcelUtil<Channel>(Channel.class);
+        ExcelUtil<Channel> util = new ExcelUtil<>(Channel.class);
         util.exportExcel(response, list, "售货机货道数据");
     }
 
