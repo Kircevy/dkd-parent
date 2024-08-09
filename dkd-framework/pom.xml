@@ -53,7 +53,7 @@
             <artifactId>oshi-core</artifactId>
         </dependency>
 
-        <!-- 系统模块-->
+        <!-- 系统核心模块-->
         <dependency>
             <groupId>com.dkd</groupId>
             <artifactId>dkd-system</artifactId>
