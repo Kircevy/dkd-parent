@@ -1,7 +1,11 @@
 package com.dkd.manage.service.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 import com.dkd.common.utils.DateUtils;
+import com.dkd.manage.domain.dto.ChannelConfigDto;
+import com.dkd.manage.domain.vo.ChannelVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.dkd.manage.mapper.ChannelMapper;
@@ -110,4 +114,35 @@ public class ChannelServiceImpl implements IChannelService
      */
     @Override
     public int countChannelBySkuIds(Long[] skuIds) { return channelMapper.countChannelBySkuIds(skuIds); }
+
+    /**
+     * 根据售货机编号查询货道列表
+     * @param innerCode 设备编号
+     * @return 结果
+     */
+    @Override
+    public List<ChannelVo> selectChannelVoListByInnerCode(String innerCode) {
+        return channelMapper.selectChannelVoListByInnerCode(innerCode);
+    }
+
+    /**
+     * 批量更新货道信息
+     * @param channelConfigDto
+     * @return 结果
+     */
+    @Override
+    public int setChannel(ChannelConfigDto channelConfigDto) {
+        //1. 将dto转为po
+        List<Channel> collectList = channelConfigDto.getChannelList().stream().map(dto -> {
+            // 根据innerCode和channelCode查询货道
+            Channel channel = channelMapper.getChannelInfo(dto.getInnerCode(), dto.getChannelCode());
+            // 更新货道关联的商品id
+            channel.setSkuId(dto.getSkuId());
+            // 货道更新时间
+            channel.setUpdateTime(DateUtils.getNowDate());
+            return channel;
+        }).collect(Collectors.toList());
+        //2. 批量修改货道
+        return channelMapper.batchUpdateChannel(collectList);
+    }
 }

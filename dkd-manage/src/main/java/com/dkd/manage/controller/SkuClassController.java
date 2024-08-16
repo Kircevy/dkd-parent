@@ -20,6 +20,7 @@ import com.dkd.manage.domain.SkuClass;
 import com.dkd.manage.service.ISkuClassService;
 import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.common.core.page.TableDataInfo;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 商品类型Controller
@@ -58,6 +59,7 @@ public class SkuClassController extends BaseController
         ExcelUtil<SkuClass> util = new ExcelUtil<SkuClass>(SkuClass.class);
         util.exportExcel(response, list, "商品类型数据");
     }
+
 
     /**
      * 获取商品类型详细信息
